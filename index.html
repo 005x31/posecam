@@ -10,7 +10,8 @@
 <meta name="theme-color" content="#000000">
 <title>포즈캠</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#stage,#hint,#count,#flash{touch-action:none}
 html,body{margin:0;height:100%;background:#000;color:#fff;font:16px/1.4 -apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 #stage{position:fixed;inset:0}
 #v,#ov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -236,6 +237,16 @@ $('save').addEventListener('click', async () => {
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && (!stream || !stream.active)) startCam();
 });
+
+// 두 번 탭·핀치 확대 막기
+['gesturestart','gesturechange','gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+let lastTap = 0;
+document.addEventListener('touchend', e => {
+  const now = Date.now();
+  if (now - lastTap < 350 && !(e.target.closest && e.target.closest('input[type=range]'))) e.preventDefault();
+  lastTap = now;
+}, { passive: false });
+document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
 
 setOpacity(store.get('opacity', 40));
 applyView();
