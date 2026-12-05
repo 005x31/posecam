@@ -100,7 +100,7 @@ input[type=range]{flex:1;accent-color:#ffd84a;height:32px}
 </div>
 
 <div id="dbg" style="position:fixed;left:8px;right:8px;top:70px;z-index:99;display:none;background:#c00;color:#fff;font:12px/1.4 -apple-system,sans-serif;padding:8px 10px;border-radius:8px;white-space:pre-wrap;-webkit-user-select:text;user-select:text"></div>
-<div style="position:fixed;right:8px;bottom:4px;z-index:99;font:10px -apple-system,sans-serif;color:#fff6;pointer-events:none">v3</div>
+<div style="position:fixed;right:8px;bottom:4px;z-index:99;font:10px -apple-system,sans-serif;color:#fff6;pointer-events:none">v4</div>
 <script>
 (function(){
   function show(m){ var d=document.getElementById('dbg'); d.style.display='block'; d.textContent += (d.textContent?'\n':'') + m; }
@@ -110,7 +110,8 @@ input[type=range]{flex:1;accent-color:#ffd84a;height:32px}
 })();
 </script>
 <script>
-{
+(function(){
+'use strict';
 const $ = id => document.getElementById(id);
 const v = $('v'), ov = $('ov');
 const store = {
@@ -262,7 +263,7 @@ setOpacity(store.get('opacity', 40));
 applyView();
 startCam();
 window.__ready = true;
-}
+})();
 </script>
 <script>setTimeout(function(){ if(!window.__ready && window.__dbg) window.__dbg('메인 스크립트가 실행되지 않았어요'); }, 1500);</script>
 </body>
