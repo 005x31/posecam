@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font:16px/1.4 -apple-s
 #ov[hidden]{display:none}
 .mir{transform:scaleX(-1)}
 .fit{object-fit:contain!important}
-.bar{position:fixed;left:0;right:0;display:flex;align-items:center;gap:10px;padding:12px 16px;z-index:5}
+.bar{-webkit-transform:translateZ(0);transform:translateZ(0);position:fixed;left:0;right:0;display:flex;align-items:center;gap:10px;padding:12px 16px;z-index:5}
 #top{top:0;padding-top:max(12px,env(safe-area-inset-top));background:linear-gradient(#000a,#0000)}
 #bot{bottom:0;flex-direction:column;gap:14px;padding-bottom:max(18px,env(safe-area-inset-bottom));background:linear-gradient(#0000,#000b)}
 .pill{appearance:none;border:0;border-radius:999px;background:#ffffff26;color:#fff;font:600 14px/1 inherit;padding:0 14px;height:40px;display:inline-flex;align-items:center;gap:6px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -99,6 +99,16 @@ input[type=range]{flex:1;accent-color:#ffd84a;height:32px}
   <small id="saveTip">저장이 안 되면 사진을 길게 눌러 ‘사진에 저장’을 고르세요</small>
 </div>
 
+<div id="dbg" style="position:fixed;left:8px;right:8px;top:70px;z-index:99;display:none;background:#c00;color:#fff;font:12px/1.4 -apple-system,sans-serif;padding:8px 10px;border-radius:8px;white-space:pre-wrap;-webkit-user-select:text;user-select:text"></div>
+<div style="position:fixed;right:8px;bottom:4px;z-index:99;font:10px -apple-system,sans-serif;color:#fff6;pointer-events:none">v3</div>
+<script>
+(function(){
+  function show(m){ var d=document.getElementById('dbg'); d.style.display='block'; d.textContent += (d.textContent?'\n':'') + m; }
+  window.addEventListener('error', function(e){ show('오류: ' + e.message + ' (' + (e.lineno||'?') + '줄)'); });
+  window.addEventListener('unhandledrejection', function(e){ show('오류: ' + (e.reason && (e.reason.message || e.reason.name) || e.reason)); });
+  window.__dbg = show;
+})();
+</script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -251,7 +261,9 @@ document.addEventListener('dblclick', e => e.preventDefault(), { passive: false 
 setOpacity(store.get('opacity', 40));
 applyView();
 startCam();
+window.__ready = true;
 }
 </script>
+<script>setTimeout(function(){ if(!window.__ready && window.__dbg) window.__dbg('메인 스크립트가 실행되지 않았어요'); }, 1500);</script>
 </body>
 </html>
